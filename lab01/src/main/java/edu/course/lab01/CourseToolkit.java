@@ -25,9 +25,21 @@ public final class CourseToolkit {
         if (text == null) {
             throw new IllegalArgumentException("Text cannot be null");
         }
-        String reversed = new StringBuilder(text).reverse().toString();
-        return text.equals(reversed);
+
+        int left = 0;
+        int right = text.length() - 1;
+
+        while (left < right) {
+            if (text.charAt(left) != text.charAt(right)) {
+                return false;
+            }
+            left++;
+            right--;
+        }
+
+        return true;
     }
+
 
     public static double average(int[] values) {
         if (values == null || values.length == 0) {
